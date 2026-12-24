@@ -3,7 +3,7 @@
 name: bucket-hat-os
 description: Matthew's personal OS image.
 base-image: quay.io/fedora-ostree-desktops/base-atomic
-image-version: 43
+image-version: 45
 
 modules:
   - type: files
@@ -24,20 +24,15 @@ modules:
         - blueman
         - brightnessctl
         - dunst
-        - gnome-boxes
         - gnome-keyring-pam
         - google-go-mono-fonts
         - greetd
         - gvfs
         - helix
         - kanshi
-        - kmscon
-        - kmscon-gl
-        - kmscon-pango
         - labwc
         - labwc-session
         - lxqt-policykit
-        - mksh
         - polkit
         - pulseaudio-utils
         - rofi
@@ -46,26 +41,16 @@ modules:
         - swaylock
         - tmux
         - tuigreet
-        - waydroid
         - xdg-desktop-portal-wlr
-        - zathura
-        - zathura-plugins-all
     remove:
       packages:
         - firefox
         - firefox-langpacks
 
-  - type: script
-    scripts:
-      - build-kew.sh
-
   - type: systemd
     system:
       enabled:
         - greetd.service
-        - kmsconvt@.service
-      disabled:
-        - kmsconvt@tty1.service
 
   - type: default-flatpaks
     configurations:
